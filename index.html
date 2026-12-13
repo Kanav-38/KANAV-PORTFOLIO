@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanav | Personal Website, Studies & Hobbies</title>
+  <meta name="description" content="Personal website of Kanav showcasing studies, science, painting, flute, chess, coding, reading books, robotics, Japanese language learning, and future craft goals." />
+  <meta name="keywords" content="Kanav, personal website, portfolio, painting, flute, chess, coding, reading books, science, robotics, Japanese, crochet, embroidery" />
+  <meta name="author" content="Kanav" />
+  <style>
+    :root { --bg-beige: #fcf8f3; --card-white: #fffdf9; --text-purple-dark: #3b2d54; --text-purple-muted: #6e5d8a; --pastel-lavender: #e9d8fd; --pastel-purple: #9f7aea; --pastel-pink: #fbb6ce; --pastel-mint: #b2f5ea; --pastel-orange: #fbd38d; --accent-orange: #ed8936; --accent-pink: #ed64a6; --accent-mint: #38b2ac; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg-beige); background-image: radial-gradient(#e9d8fd 1.2px, transparent 1.2px); background-size: 24px 24px; color: var(--text-purple-dark); line-height: 1.6; padding: 20px; overflow-x: hidden; }
+    .container { max-width: 960px; margin: 0 auto; position: relative; }
+    .sparkle { position: fixed; pointer-events: none; font-size: 1.3rem; opacity: 0.7; animation: floatSparkle 4s ease-in-out infinite; z-index: 0; }
+    .s1 { top: 8%; left: 6%; color: var(--accent-pink); }
+    .s2 { top: 22%; right: 8%; animation-delay: 1.2s; color: var(--accent-orange); }
+    .s3 { top: 55%; left: 4%; animation-delay: 2.1s; color: var(--accent-mint); }
+    .s4 { top: 75%; right: 6%; animation-delay: 0.7s; color: var(--pastel-purple); }
+    @keyframes floatSparkle { 0%, 100% { transform: translateY(0) rotate(0deg) scale(1); } 50% { transform: translateY(-14px) rotate(15deg) scale(1.15); } }
+    @keyframes gentleBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .hero { text-align: center; padding: 40px 20px 30px; position: relative; z-index: 1; }
+    .hero h1 { font-size: 2.8rem; margin-bottom: 10px; }
+    .highlight { background: linear-gradient(120deg, var(--pastel-pink), var(--pastel-orange)); padding: 2px 16px; border-radius: 18px; color: #fff; text-shadow: 0 2px 4px rgba(159, 122, 234, 0.3); display: inline-block; animation: gentleBounce 3s ease-in-out infinite; }
+    .subtitle { font-size: 1.1rem; color: var(--text-purple-muted); margin-top: 8px; }
+    .card { background: var(--card-white); border-radius: 24px; padding: 26px; box-shadow: 0 10px 25px rgba(159, 122, 234, 0.12); border: 2px solid var(--pastel-lavender); position: relative; z-index: 1; }
+    .about-section { margin-bottom: 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; background: linear-gradient(135deg, #fffdf9, #f5f0ff); }
+    .about-text { flex: 1; min-width: 260px; }
+    .about-section h2, .section-title { margin-bottom: 10px; color: var(--pastel-purple); }
+    .section-title { text-align: center; font-size: 1.6rem; margin-bottom: 18px; }
+    .study-tags { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .study-badge { padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; transition: transform 0.2s; }
+    .study-badge:hover { transform: scale(1.06); }
+    .study-badge:nth-child(1) { background: var(--pastel-mint); color: #234e52; }
+    .study-badge:nth-child(2) { background: var(--pastel-lavender); color: #44337a; }
+    .study-badge:nth-child(3) { background: var(--pastel-orange); color: #7b341e; }
+    .study-badge:nth-child(4) { background: var(--pastel-pink); color: #702459; }
+    .kawaii-art { width: 110px; height: 110px; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; background: var(--bg-beige); border-radius: 50%; padding: 14px; border: 2.5px dashed var(--card-accent, var(--pastel-purple)); animation: gentleBounce 3.5s ease-in-out infinite; transition: transform 0.3s; }
+    .hobby-card:hover .kawaii-art { transform: scale(1.1) rotate(5deg); }
+    .kawaii-art svg { width: 100%; height: 100%; overflow: visible; }
+    .hobbies-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 40px; }
+    .hobby-card { transition: transform 0.25s, box-shadow 0.25s; border-color: var(--card-accent, var(--pastel-lavender)); }
+    .hobby-card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(159, 122, 234, 0.22); }
+    .hobby-card h3 { font-size: 1.45rem; margin-bottom: 4px; text-align: center; }
+    .tag { font-size: 0.8rem; font-weight: 700; color: var(--text-purple-muted); margin-bottom: 18px; text-transform: uppercase; letter-spacing: 1px; text-align: center; }
+    .hobby-card ul { list-style: none; }
+    .hobby-card li { margin-bottom: 12px; font-size: 0.95rem; background: var(--item-bg, #faf5ff); padding: 11px 14px; border-radius: 14px; }
+    .showcase-section, .shelf-grid, .drawer-section { margin-bottom: 40px; }
+    .showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .showcase-item { background: var(--card-white); border-radius: 20px; padding: 16px; border: 2px solid var(--box-border, var(--pastel-lavender)); text-align: center; transition: transform 0.25s; }
+    .showcase-item:hover { transform: translateY(-5px); }
+    .showcase-img { width: 100%; height: 150px; object-fit: cover; border-radius: 14px; margin-bottom: 12px; background-color: var(--pastel-lavender); }
+    .showcase-item h4 { margin-bottom: 4px; }
+    .showcase-item p { font-size: 0.9rem; color: var(--text-purple-muted); }
+    .shelf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .shelf-card h3 { color: var(--pastel-purple); margin-bottom: 14px; font-size: 1.3rem; }
+    .book-list { list-style: none; }
+    .book-list li { background: #fff5f7; border-left: 4px solid var(--accent-pink); padding: 10px 14px; border-radius: 10px; margin-bottom: 10px; font-size: 0.95rem; }
+    .vocab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .vocab-box { background: #e6fffa; border: 1.5px solid var(--pastel-mint); border-radius: 14px; padding: 12px; text-align: center; }
+    .jp-word { font-size: 1.3rem; font-weight: 800; color: #234e52; display: block; }
+    .jp-romaji { font-size: 0.8rem; font-weight: 700; color: var(--accent-mint); display: block; }
+    .jp-meaning { font-size: 0.85rem; color: var(--text-purple-muted); }
+    .drawer-section { text-align: center; }
+    details { display: inline-block; width: 100%; }
+    summary { list-style: none; display: inline-block; background: linear-gradient(135deg, #f687b3, #9f7aea, #f6ad55); color: white; padding: 15px 30px; font-size: 1.05rem; font-weight: bold; border-radius: 30px; cursor: pointer; box-shadow: 0 6px 18px rgba(159, 122, 234, 0.35); user-select: none; }
+    summary::-webkit-details-marker { display: none; }
+    details[open] summary::before { content: "🔓 Close Hidden Drawer"; }
+    details:not([open]) summary::before { content: "🔒 Open Hidden Drawer (Things to Try)"; }
+    .drawer-content { margin-top: 20px; background: var(--card-white); border: 2.5px dashed var(--pastel-purple); border-radius: 24px; padding: 26px; animation: fadeIn 0.35s ease; }
+    .drawer-content h3 { color: var(--pastel-purple); margin-bottom: 6px; }
+    .wishlist-items { margin-top: 16px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+    .badge { padding: 9px 20px; border-radius: 20px; font-weight: 700; }
+    .badge.pink { background: var(--pastel-pink); color: #702459; }
+    .badge.orange { background: var(--pastel-orange); color: #7b341e; }
+    .contact-card { text-align: center; margin-bottom: 30px; background: linear-gradient(135deg, #fff5f7, #f0fff4); }
+    .social-links { margin-top: 15px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .social-btn { text-decoration: none; padding: 10px 20px; border-radius: 25px; font-weight: 700; font-size: 0.95rem; transition: transform 0.2s; display: inline-block; }
+    .social-btn:hover { transform: translateY(-3px); }
+    .btn-purple { background: var(--pastel-lavender); color: #44337a; }
+    .btn-mint { background: var(--pastel-mint); color: #234e52; }
+    .btn-orange { background: var(--pastel-orange); color: #7b341e; }
+    .btn-pink { background: var(--pastel-pink); color: #702459; }
+    footer { text-align: center; color: var(--text-purple-muted); font-size: 0.95rem; font-weight: 600; padding-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+  <div class="sparkle s1">✨</div>
+  <div class="sparkle s2">🌸</div>
+  <div class="sparkle s3">⭐</div>
+  <div class="sparkle s4">💫</div>
+
+  <div class="container">
+    <header class="hero">
+      <h1>Hi, I'm <span class="highlight">Kanav</span>! ✨</h1>
+      <p class="subtitle">Student, creator, and lifelong learner exploring art, logic, science, and future tech.</p>
+    </header>
+
+    <section class="card about-section">
+      <div class="about-text">
+        <h2>📚 About Me & My Studies</h2>
+        <p>Welcome to my personal corner of the internet! Alongside my school studies and curiosity for Science, I love balancing creative arts with deep logical thinking. Whether I am reading a great book, playing the flute, or building robots, I enjoy learning something new every day.</p>
+        <div class="study-tags">
+          <span class="study-badge">🔬 Science</span>
+          <span class="study-badge">📖 School Studies</span>
+          <span class="study-badge">🧮 Mathematics</span>
+          <span class="study-badge">💻 Computer Science</span>
+        </div>
+      </div>
+
+      <div class="kawaii-art" style="margin: 0; --card-accent: #38b2ac;">
+        <svg viewBox="0 0 100 100">
+          <path d="M38 20 H62 V35 L80 75 A8 8 0 0 1 73 86 H27 A8 8 0 0 1 20 75 L38 35 Z" fill="#e6fffa" stroke="#38b2ac" stroke-width="3"/>
+          <path d="M26 62 L74 62 L80 75 A8 8 0 0 1 73 86 H27 A8 8 0 0 1 20 75 Z" fill="#81e6d9"/>
+          <circle cx="42" cy="72" r="2.5" fill="#3b2d54"/><circle cx="58" cy="72" r="2.5" fill="#3b2d54"/>
+          <circle cx="38" cy="75" r="2.2" fill="#f687b3"/><circle cx="62" cy="75" r="2.2" fill="#f687b3"/>
+          <path d="M47 74 Q50 78 53 74" fill="none" stroke="#3b2d54" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="45" cy="48" r="3" fill="#d6bcfa"/><circle cx="56" cy="54" r="2.5" fill="#fbd38d"/><circle cx="50" cy="11" r="3.5" fill="#f687b3"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="hobbies-grid">
+      <div class="card hobby-card" style="--card-accent: #fbb6ce; --item-bg: #fff5f7;">
+        <div class="kawaii-art">
+          <svg viewBox="0 0 100 100">
+            <path d="M50 18 C25 18 15 38 18 58 C21 76 38 82 50 82 C58 82 60 72 56 66 C52 60 62 56 70 60 C80 65 86 52 82 38 C78 24 65 18 50 18 Z" fill="#feebc8" stroke="#ed8936" stroke-width="2.5"/>
+            <circle cx="34" cy="34" r="5" fill="#f687b3"/><circle cx="50" cy="28" r="5" fill="#9f7aea"/><circle cx="66" cy="34" r="5" fill="#4fd1c5"/><circle cx="30" cy="50" r="5" fill="#f6ad55"/>
+            <circle cx="43" cy="52" r="2.2" fill="#3b2d54"/><circle cx="55" cy="52" r="2.2" fill="#3b2d54"/>
+            <path d="M47 54 Q49 57 51 54" fill="none" stroke="#3b2d54" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M76 68 V50 L88 47 V65" fill="none" stroke="#ed64a6" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="73" cy="68" r="4" fill="#ed64a6"/><circle cx="85" cy="65" r="4" fill="#ed64a6"/>
+          </svg>
+        </div>
+        <h3>Loved Ones</h3>
+        <p class="tag">Creative & Soulful</p>
+        <ul>
+          <li><strong>🎨 Painting:</strong> Expressing ideas through colors, brushwork, and canvas.</li>
+          <li><strong>🎵 Flute:</strong> Finding calm, focus, and rhythm through music.</li>
+        </ul>
+      </div>
+
+      <div class="card hobby-card" style="--card-accent: #d6bcfa; --item-bg: #faf5ff;">
+        <div class="kawaii-art">
+          <svg viewBox="0 0 100 100">
+            <path d="M18 72 Q35 66 50 74 Q65 66 82 72 V84 Q65 78 50 86 Q35 78 18 84 Z" fill="#fbd38d" stroke="#ed8936" stroke-width="2"/>
+            <path d="M36 68 L42 42 H58 L64 68 Z" fill="#d6bcfa" stroke="#805ad5" stroke-width="2.2"/>
+            <circle cx="50" cy="30" r="13" fill="#e9d8fd" stroke="#805ad5" stroke-width="2.2"/>
+            <circle cx="46" cy="29" r="2" fill="#3b2d54"/><circle cx="54" cy="29" r="2" fill="#3b2d54"/>
+            <path d="M48 32 Q50 35 52 32" fill="none" stroke="#3b2d54" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Logical Buddies</h3>
+        <p class="tag">Strategy, Code & Stories</p>
+        <ul>
+          <li><strong>♟️ Chess:</strong> Planning ahead and sharpening tactical thinking.</li>
+          <li><strong>💻 Coding:</strong> Building projects and solving puzzles with logic.</li>
+          <li><strong>📚 Reading Books:</strong> Exploring new worlds, ideas, and stories.</li>
+        </ul>
+      </div>
+
+      <div class="card hobby-card" style="--card-accent: #b2f5ea; --item-bg: #f0fff4;">
+        <div class="kawaii-art">
+          <svg viewBox="0 0 100 100">
+            <line x1="50" y1="14" x2="50" y2="25" stroke="#ed8936" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="12" r="4.5" fill="#f687b3"/>
+            <rect x="24" y="25" width="52" height="42" rx="14" fill="#b2f5ea" stroke="#38b2ac" stroke-width="2.5"/>
+            <rect x="17" y="40" width="7" height="14" rx="3" fill="#fbd38d"/><rect x="76" y="40" width="7" height="14" rx="3" fill="#fbd38d"/>
+            <circle cx="42" cy="46" r="2.5" fill="#3b2d54"/><circle cx="58" cy="46" r="2.5" fill="#3b2d54"/>
+            <path d="M47 49 Q50 53 53 49" fill="none" stroke="#3b2d54" stroke-width="2" stroke-linecap="round"/>
+            <path d="M36 71 H64 L68 84 H32 Z" fill="#feebc8" stroke="#ed8936" stroke-width="2.2"/>
+          </svg>
+        </div>
+        <h3>Career Building</h3>
+        <p class="tag">Future & Global Skills</p>
+        <ul>
+          <li><strong>🤖 Robotics:</strong> Bringing hardware and code together in the real world.</li>
+          <li><strong>🔬 Science:</strong> Discovering how nature, physics, and technology work.</li>
+          <li><strong>🇯🇵 Japanese:</strong> Learning a new language and exploring Japanese culture.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="showcase-section">
+      <h2 class="section-title">🌈 My Creative & Tech Showcase</h2>
+      <div class="showcase-grid">
+        <div class="showcase-item" style="--box-border: #fbb6ce;">
+          <img class="showcase-img" src="https://placehold.co" alt="Art Showcase" />
+          <h4>🎨 Art & Sketchbook</h4>
+          <p>Swap the image link above to show your own canvas paintings and sketches.</p>
+        </div>
+        <div class="showcase-item" style="--box-border: #d6bcfa;">
+          <img class="showcase-img" src="https://placehold.co" alt="Coding Showcase" />
+          <h4>💻 Coding & Web Builds</h4>
+          <p>Screenshots of your web pages, Python scripts, and logic puzzles.</p>
+        </div>
+        <div class="showcase-item" style="--box-border: #b2f5ea;">
+          <img class="showcase-img" src="https://placehold.co" alt="Robotics Showcase" />
+          <h4>🤖 Robotics & Science Lab</h4>
+          <p>Photos of your sensor builds, circuits, and science experiments.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shelf-grid">
+      <div class="card shelf-card">
+        <h3>📚 My Reading Shelf</h3>
+        <ul class="book-list">
+          <li><strong>📖 Favorite Genre:</strong> Science Fiction, Mystery & Adventure</li>
+          <li><strong>🔖 Currently Reading:</strong> Add your current book title here!</li>
+          <li><strong>⭐ Top Pick:</strong> Add your all-time favorite book here!</li>
+        </ul>
+      </div>
+
+      <div class="card shelf-card">
+        <h3>🇯🇵 Japanese Word Corner</h3>
+        <div class="vocab-grid">
+          <div class="vocab-box"><span class="jp-word">こんにちは</span><span class="jp-romaji">Konnichiwa</span><span class="jp-meaning">Hello</span></div>
+          <div class="vocab-box"><span class="jp-word">ありがとう</span><span class="jp-romaji">Arigatou</span><span class="jp-meaning">Thank you</span></div>
+          <div class="vocab-box"><span class="jp-word">科学</span><span class="jp-romaji">Kagaku</span><span class="jp-meaning">Science</span></div>
+          <div class="vocab-box"><span class="jp-word">本</span><span class="jp-romaji">Hon</span><span class="jp-meaning">Book</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="drawer-section">
+      <details>
+        <summary></summary>
+        <div class="drawer-content">
+          <h3>🧶 Future Crafts Wishlist</h3>
+          <p>Skills I haven't started yet, but really want to learn soon:</p>
+          <div class="wishlist-items">
+            <span class="badge pink">🪝 Crochet</span>
+            <span class="badge orange">🪡 Embroidery</span>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="card contact-card">
+      <h2>💌 Let's Connect!</h2>
+      <p>Replace the <code>#</code> links below with your own profile URLs anytime:</p>
+      <div class="social-links">
+        <a href="#" class="social-btn btn-purple">🐙 GitHub</a>
+        <a href="#" class="social-btn btn-mint">🖊️ CodePen</a>
+        <a href="#" class="social-btn btn-orange">♟️ Chess Profile</a>
+        <a href="mailto:kanav@example.com" class="social-btn btn-pink">✉️ Say Hello</a>
+      </div>
+    </section>
+
+    <footer><p>Made with 💜 & 🎨 by Kanav</p></footer>
+  </div>
+</body>
+</html>
